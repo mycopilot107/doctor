@@ -1,0 +1,14 @@
+# Clinic SaaS - installed to /etc/cron.d/clinic-saas by provision.sh.
+# Times are server local time (provision.sh sets Asia/Kolkata).
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+MAILTO=""
+
+# Laravel scheduler: reminders, subscription expiry, pruning, health checks.
+* * * * * clinic cd __APP_PATH__/current && php artisan schedule:run >> /var/log/clinic-saas/scheduler.log 2>&1
+
+# Encrypted database + patient document backup, 02:30 nightly.
+30 2 * * * root __APP_PATH__/current/deploy/scripts/backup.sh >> /var/log/clinic-saas/backup.log 2>&1
+
+# Restore drill: restore the latest backup into a scratch database, Sundays 04:00.
+0 4 * * 0 root __APP_PATH__/current/deploy/scripts/test-restore.sh >> /var/log/clinic-saas/restore-test.log 2>&1

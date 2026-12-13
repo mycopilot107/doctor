@@ -1,0 +1,29 @@
+# Clinic SaaS - installed to /etc/logrotate.d/clinic-saas by provision.sh.
+# Laravel's own logs use the "daily" channel (LOG_DAILY_DAYS) and rotate
+# themselves; this covers the scheduler, backup and PHP-FPM logs. Nginx
+# logs are already rotated by Ubuntu's /etc/logrotate.d/nginx (*.log).
+
+/var/log/clinic-saas/scheduler.log
+/var/log/clinic-saas/backup.log
+/var/log/clinic-saas/restore-test.log
+/var/log/clinic-saas/deploy.log {
+    weekly
+    rotate 12
+    missingok
+    notifempty
+    compress
+    delaycompress
+    copytruncate
+}
+
+/var/log/php-fpm/clinic-saas-*.log {
+    daily
+    rotate 14
+    missingok
+    notifempty
+    compress
+    delaycompress
+    postrotate
+        systemctl reload php__PHP_VERSION__-fpm >/dev/null 2>&1 || true
+    endscript
+}

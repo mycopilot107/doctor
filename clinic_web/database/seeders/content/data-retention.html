@@ -1,0 +1,36 @@
+<p><strong>Effective date:</strong> {effective_date}</p>
+
+<p>This policy explains how long {app_name} keeps each kind of data and how it is deleted. It supplements our <a href="/privacy-policy">Privacy Policy</a>.</p>
+
+<h2 class="h5 mt-4">1. Medical records</h2>
+<p>Patient records, consultations, prescriptions, uploaded documents and invoices are <strong>never deleted automatically</strong>. The clinic, as Data Fiduciary, decides when they are deleted. The Indian Medical Council (Professional Conduct, Etiquette and Ethics) Regulations, 2002 require medical records to be kept for at least <strong>3 years</strong>. Some records (for example those relevant to medico-legal cases, or to minors) may need to be kept longer. Clinics should confirm the period that applies to them.</p>
+<p>Where a patient asks for erasure under the DPDP Act, the clinic may delete or anonymise the record once it is no longer required by law.</p>
+
+<h2 class="h5 mt-4">2. Retention periods</h2>
+<table class="table table-sm">
+    <thead>
+        <tr><th>Data</th><th>Kept for</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Medical records, prescriptions, documents, invoices</td><td>Until deleted by the clinic, subject to legal minimums (see above)</td></tr>
+        <tr><td>Clinic and staff accounts</td><td>While the account is active, then up to 30 days after closure for export</td></tr>
+        <tr><td>Subscription invoices and payment records</td><td>8 years (Income Tax and GST record-keeping rules)</td></tr>
+        <tr><td>Security and activity audit logs</td><td>{retention_audit_log_days} days</td></tr>
+        <tr><td>WhatsApp delivery logs</td><td>{retention_message_log_days} days</td></tr>
+        <tr><td>Read in-app notifications</td><td>{retention_notification_days} days</td></tr>
+        <tr><td>Push-notification device tokens</td><td>Until logout, or {retention_device_token_days} days without use</td></tr>
+        <tr><td>One-time passwords (OTP)</td><td>24 hours after expiry or use</td></tr>
+        <tr><td>Server error logs</td><td>30 days</td></tr>
+        <tr><td>Encrypted backups</td><td>Daily for 14 days, weekly for 8 weeks, monthly for {backup_retention_months} months</td></tr>
+    </tbody>
+</table>
+
+<h2 class="h5 mt-4">3. How deletion works</h2>
+<ul>
+    <li>An automated job deletes operational data (OTPs, message logs, stale device tokens, old notifications and audit logs) every night once the period above has passed.</li>
+    <li>Deleted data may remain in encrypted backups until those backups expire under the schedule above. Backups are only used for disaster recovery.</li>
+    <li>When a clinic account is closed, its data is deleted after the export window, except records we must keep by law.</li>
+</ul>
+
+<h2 class="h5 mt-4">4. Requests</h2>
+<p>Patients: contact your clinic. Clinics: contact {support_email}. Grievances: {grievance_officer_name}, <a href="mailto:{grievance_officer_email}">{grievance_officer_email}</a>.</p>
