@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Sign in') - {{ config('app.name') }}</title>
+    @section('robots', 'noindex,nofollow')
+    @include('layouts.partials.seo')
     @vite(['resources/css/app.scss', 'resources/js/app.js'])
     @stack('styles')
 </head>
@@ -14,7 +15,7 @@
             <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
                 <div class="text-center mb-4">
                     <h1 class="h3 fw-semibold mb-1">{{ config('app.name') }}</h1>
-                    <p class="text-secondary mb-0">Clinic management platform</p>
+                    <p class="text-secondary mb-0">Clinic management software for doctors and staff</p>
                 </div>
 
                 <div class="card shadow-sm border-0">

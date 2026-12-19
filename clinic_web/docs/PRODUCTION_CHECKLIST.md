@@ -1,4 +1,4 @@
-# Clinic SaaS – Production Deployment & Go-Live Checklist
+# Best Clinic System – Production Deployment & Go-Live Checklist
 
 Target: Ubuntu 22.04/24.04 VPS with Nginx, PHP 8.4-FPM, MySQL 8, Supervisor and cron.
 All server tooling is in `deploy/`.
@@ -22,7 +22,7 @@ Ops settings are in `/etc/clinic-saas/ops.env`. The backup key is `/etc/clinic-s
 
 - [ ] DNS `A` record for the domain points to the VPS.
 - [ ] Upload a release (or `git clone`) to the server, then run:
-      `sudo deploy/scripts/provision.sh --domain clinic.example.com --email ops@example.com`
+      `sudo deploy/scripts/provision.sh --domain bestclinicsys.com --email ops@example.com`
 - [ ] **Copy `/etc/clinic-saas/backup.key` to a password manager.** Backups cannot be decrypted without it.
 - [ ] Note the generated MySQL password. It is in `shared/.env`, which is `600`.
 - [ ] SSH: key-only login, `PasswordAuthentication no`, root login disabled.

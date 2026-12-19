@@ -14,7 +14,7 @@ return [
     |
     */
 
-    'company_name' => env('LEGAL_COMPANY_NAME') ?: env('APP_NAME', 'Clinic SaaS'),
+    'company_name' => env('LEGAL_COMPANY_NAME') ?: env('APP_NAME', 'Best Clinic System'),
 
     'company_address' => env('LEGAL_COMPANY_ADDRESS') ?: '[Registered office address]',
 

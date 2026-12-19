@@ -1,7 +1,24 @@
 @extends('layouts.public')
 
 @section('title', $page->meta_title ?: $page->title)
-@section('description', $page->meta_description ?: $page->excerpt)
+@section('description', $page->meta_description ?: ($page->excerpt ?: config('seo.default_description')))
+@section('canonical', $page->slug === 'home' ? url('/') : $page->publicUrl())
+
+@if ($page->slug === 'home')
+    @push('seo')
+        <script type="application/ld+json">
+            {!! json_encode([
+                '@context' => 'https://schema.org',
+                '@type' => 'SoftwareApplication',
+                'name' => config('app.name'),
+                'applicationCategory' => 'BusinessApplication',
+                'operatingSystem' => 'Web, Android',
+                'url' => url('/'),
+                'description' => $page->meta_description ?: config('seo.default_description'),
+            ], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE) !!}
+        </script>
+    @endpush
+@endif
 
 @section('content')
     <article class="card shadow-sm border-0">

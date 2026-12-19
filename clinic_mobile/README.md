@@ -1,6 +1,6 @@
 # Clinic Mobile (Flutter, Android)
 
-Doctor-facing Android client for the Clinic Management SaaS API (`/api/v1`).
+Doctor-facing Android client for the Best Clinic System API (`/api/v1`).
 Material 3, Riverpod, Sanctum token auth stored in the Android keystore.
 
 ## Features
@@ -48,7 +48,7 @@ Cleartext `http://` is only permitted in **debug** builds. Release builds must u
 flutter analyze lib
 flutter test
 flutter build apk --debug
-flutter build apk --release --dart-define=API_BASE_URL=https://clinic.example.com
+flutter build apk --release --dart-define=API_BASE_URL=https://bestclinicsys.com
 ```
 
 ## Firebase (optional, off by default)

@@ -59,7 +59,7 @@ class NotificationService {
       final notification = message.notification;
       return AppNotification(
         id: message.messageId ?? DateTime.now().microsecondsSinceEpoch.toString(),
-        title: notification?.title ?? 'Clinic',
+        title: notification?.title ?? 'Best Clinic System',
         body: notification?.body ?? '',
         receivedAt: DateTime.now(),
       );
@@ -113,7 +113,7 @@ class NotificationService {
         notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails(
             'clinic_updates',
-            'Clinic updates',
+            'Best Clinic System updates',
             importance: Importance.high,
             priority: Priority.high,
           ),

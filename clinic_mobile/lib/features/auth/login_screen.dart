@@ -96,7 +96,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     Icon(Icons.local_hospital_rounded, size: 64, color: theme.colorScheme.primary),
                     const SizedBox(height: 12),
                     Text(
-                      'Clinic Manager',
+                      'Best Clinic System',
                       textAlign: TextAlign.center,
                       style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
                     ),

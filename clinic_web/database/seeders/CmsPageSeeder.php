@@ -18,6 +18,8 @@ class CmsPageSeeder extends Seeder
      * @var array<string, array<int, string>>
      */
     private const SUPERSEDED_BODIES = [
+        'home' => ['<p>Welcome to Clinic SaaS. Manage patients, appointments, prescriptions and billing from one platform.</p>'],
+        'about' => ['<p>We help clinics digitize OPD workflows with secure multi-tenant software.</p>'],
         'privacy-policy' => ['<p>Patient data is isolated per clinic. Access is role-based and audited.</p>'],
         'terms' => ['<p>Use of the platform is subject to an active subscription and acceptable use policies.</p>'],
     ];
@@ -50,19 +52,21 @@ class CmsPageSeeder extends Seeder
     {
         return [
             [
-                'title' => 'Home',
+                'title' => 'Clinic management software',
                 'slug' => 'home',
-                'excerpt' => 'Clinic Management SaaS for modern Indian clinics.',
-                'body' => '<p>Welcome to Clinic SaaS. Manage patients, appointments, prescriptions and billing from one platform.</p>',
-                'meta_title' => 'Clinic SaaS — Home',
+                'excerpt' => 'Best Clinic System helps clinics manage patients, appointments, prescriptions and billing.',
+                'body' => '<p>Welcome to Best Clinic System. Manage patients, appointments, prescriptions and billing from one platform.</p><p>Best Clinic System is clinic management software for doctors, reception staff and clinic owners. Keep OPD queues, patient records, digital prescriptions and invoices in one secure place.</p><ul><li>Patient records, allergies and visit history</li><li>Appointments, calendar and OPD queue</li><li>Consultations and digital prescriptions</li><li>Billing, invoices and clinic reports</li></ul><p><a href="/login">Sign in</a> to open your clinic workspace, or read <a href="/about">about Best Clinic System</a>.</p>',
+                'meta_title' => 'Best Clinic System | Clinic Management Software',
+                'meta_description' => 'Best Clinic System is clinic management software for Indian clinics. Manage patients, appointments, OPD, prescriptions and billing from one secure platform.',
                 'is_published' => true,
             ],
             [
                 'title' => 'About Us',
                 'slug' => 'about',
-                'excerpt' => 'Built for multi-clinic healthcare teams.',
-                'body' => '<p>We help clinics digitize OPD workflows with secure multi-tenant software.</p>',
-                'meta_title' => 'About Clinic SaaS',
+                'excerpt' => 'Best Clinic System is built for multi-clinic healthcare teams.',
+                'body' => '<p>Best Clinic System helps clinics digitize OPD workflows with secure multi-tenant software. Each clinic keeps its own patients, staff, prescriptions and billing, with role-based access for doctors and reception teams.</p>',
+                'meta_title' => 'About Best Clinic System',
+                'meta_description' => 'Learn how Best Clinic System helps clinics run appointments, patient records, prescriptions and billing in one secure platform.',
                 'is_published' => true,
             ],
             [

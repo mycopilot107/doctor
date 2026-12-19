@@ -3,20 +3,36 @@
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\PublicPageController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Webhooks\RazorpayWebhookController;
 use App\Http\Controllers\Webhooks\WhatsAppWebhookController;
+use App\Models\CmsPage;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     $user = Auth::user();
 
-    if ($user === null) {
+    if ($user !== null) {
+        return redirect()->route($user->isSuperAdmin() ? 'superadmin.dashboard' : 'clinic.dashboard');
+    }
+
+    $homePublished = CmsPage::query()
+        ->where('slug', 'home')
+        ->where('is_published', true)
+        ->exists();
+
+    if (! $homePublished) {
         return redirect()->route('login');
     }
 
-    return redirect()->route($user->isSuperAdmin() ? 'superadmin.dashboard' : 'clinic.dashboard');
+    return app(PublicPageController::class)->show('home');
 })->name('home');
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+
+// Keep a single canonical URL for the marketing home page.
+Route::redirect('/home', '/');
 
 // Public legal pages (linked from the login screen, the mobile app and the
 // Google Play listing). Content is managed in Super Admin > CMS.

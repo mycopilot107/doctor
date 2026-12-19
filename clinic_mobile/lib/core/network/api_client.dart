@@ -9,7 +9,7 @@ import '../../config.dart';
 import '../storage/secure_storage.dart';
 import 'api_exception.dart';
 
-/// Thin JSON client for the Clinic SaaS API.
+/// Thin JSON client for the Best Clinic System API.
 ///
 /// Security notes: the bearer token lives in [SecureStorage]; nothing in this
 /// class ever prints request/response bodies, headers or the token.

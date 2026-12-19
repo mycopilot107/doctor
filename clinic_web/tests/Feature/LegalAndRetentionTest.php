@@ -44,7 +44,11 @@ class LegalAndRetentionTest extends TestCase
     {
         $this->seed(CmsPageSeeder::class);
 
-        $this->get('/home')->assertOk()->assertSee('Welcome to Clinic SaaS');
+        $this->get('/home')->assertRedirect('/');
+        $this->get('/')->assertOk()
+            ->assertSee('Welcome to Best Clinic System')
+            ->assertSee('Best Clinic System | Clinic Management Software', false)
+            ->assertSee('application/ld+json', false);
         $this->get('/about')->assertOk()->assertSee('About Us');
 
         CmsPage::create(['title' => 'Fake login', 'slug' => 'login', 'body' => 'cms', 'is_published' => true]);

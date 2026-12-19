@@ -25,7 +25,7 @@ class ClinicApp extends ConsumerWidget {
     final status = ref.watch(authProvider.select((state) => state.status));
 
     return MaterialApp(
-      title: 'Clinic',
+      title: 'Best Clinic System',
       debugShowCheckedModeBanner: false,
       navigatorKey: _navigatorKey,
       theme: AppTheme.light(),
